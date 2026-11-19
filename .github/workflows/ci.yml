@@ -1,0 +1,43 @@
+# Shared CI from https://github.com/veraison/ci
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref_name != github.event.repository.default_branch }}
+
+jobs:
+  test:
+    uses: veraison/ci/.github/workflows/go-test.yml@main
+    with:
+      os: '["ubuntu-latest", "macos-latest"]'
+  # COVER_THRESHOLD is read from the Makefile
+  cover-threshold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      min-coverage: ${{ steps.threshold.outputs.min-coverage }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: Makefile
+          sparse-checkout-cone-mode: false
+      - id: threshold
+        run: |
+          echo "min-coverage=$(make -s --eval='print-cover-threshold: ; @echo $(COVER_THRESHOLD)' print-cover-threshold)" >> "${GITHUB_OUTPUT}"
+  cover:
+    needs: cover-threshold
+    uses: veraison/ci/.github/workflows/go-cover.yml@main
+    with:
+      min-coverage: ${{ needs.cover-threshold.outputs.min-coverage }}
+  lint:
+    uses: veraison/ci/.github/workflows/go-lint.yml@main
