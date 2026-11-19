@@ -1,0 +1,8 @@
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# install location for project-local tools such as golangci-lint and go-licenses
+tools-bin/
