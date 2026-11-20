@@ -6,7 +6,7 @@ Not to be confused with the Veraison attestation services, which are present at 
 
 [![ci](https://github.com/veraison/servicesapi/actions/workflows/ci.yml/badge.svg)](https://github.com/veraison/servicesapi/actions/workflows/ci.yml)
 
-The [`elm`](elm) package provides a golang API for working with [Endorsement Lifecycle Management (ELM) queries](https://github.com/veraison/docs/tree/main/api/endorsement-provisioning#query-format).
+The [`endorsement`](endorsement) package provides a golang API for working with [endorsement queries](https://github.com/veraison/docs/tree/main/api/endorsement-provisioning#query-format).
 
 ## Compatibility
 
