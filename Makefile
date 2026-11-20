@@ -8,7 +8,7 @@ SHELL := /bin/bash
 
 GO111MODULE := on
 
-GOPKG := github.com/veraison/servicesapi/elm
+GOPKG := github.com/veraison/servicesapi/endorsement
 
 GOLINT_ARGS ?= run --timeout=3m
 
